@@ -1,0 +1,392 @@
+{
+ "order": [
+  "C01",
+  "C04",
+  "C05",
+  "C06",
+  "C07",
+  "C20",
+  "C03",
+  "C12",
+  "C13",
+  "C14",
+  "C02",
+  "C08",
+  "C09",
+  "C10",
+  "C11",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19"
+ ],
+ "families": [
+  {
+   "name": "Period",
+   "cases": [
+    "C01",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C20"
+   ]
+  },
+  {
+   "name": "Product",
+   "cases": [
+    "C03",
+    "C12",
+    "C13",
+    "C14"
+   ]
+  },
+  {
+   "name": "Age",
+   "cases": [
+    "C02",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ]
+  },
+  {
+   "name": "Combined (with age)",
+   "cases": [
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19"
+   ]
+  }
+ ],
+ "grid": [
+  {
+   "model": "gpt-oss-120b",
+   "access": "Groq free",
+   "cells": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "correct": 20
+  },
+  {
+   "model": "gpt-oss-20b",
+   "access": "Groq free",
+   "cells": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "incorrect",
+    "correct",
+    "incorrect",
+    "correct",
+    "incorrect",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "correct": 17
+  },
+  {
+   "model": "dots-3-note-preview",
+   "access": "OpenRouter :free",
+   "cells": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect",
+    "correct",
+    "correct",
+    "correct",
+    "incorrect",
+    "incorrect",
+    "sql_invalid"
+   ],
+   "correct": 14
+  },
+  {
+   "model": "qwen3.8-27b",
+   "access": "Groq free",
+   "cells": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "not_executed",
+    "incorrect"
+   ],
+   "correct": 13
+  },
+  {
+   "model": "north-mini-code",
+   "access": "OpenRouter :free",
+   "cells": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "sql_invalid",
+    "incorrect",
+    "sql_invalid",
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "correct": 11
+  }
+ ],
+ "totals": {
+  "correct": 75,
+  "incorrect": 21,
+  "sql_invalid": 3,
+  "not_executed": 1
+ },
+ "period_product_correct": "50/50",
+ "failed_on_age": "24/24",
+ "causes": [
+  {
+   "cause": "Filter selects the wrong customers",
+   "count": 9,
+   "cells": "cohere C08, C11, C15, C19; qwen C09, C15, C19; dots C02, C09"
+  },
+  {
+   "cause": "Age window not shifted by 25 years",
+   "count": 5,
+   "cells": "20b C02, C09, C11; cohere C16, C17"
+  },
+  {
+   "cause": "Year difference instead of completed age",
+   "count": 5,
+   "cells": "cohere C10; qwen C10; dots C10, C17, C18"
+  },
+  {
+   "cause": "Invalid SQL (syntax error)",
+   "count": 3,
+   "cells": "cohere C02, C09; dots C19"
+  },
+  {
+   "cause": "One-day error on the birthday",
+   "count": 2,
+   "cells": "qwen C16, C17"
+  }
+ ],
+ "sheet": [
+  {
+   "model": "gpt-oss-120b",
+   "provider": "groq",
+   "index": "11.6",
+   "paid_route": "openrouter:openai/gpt-oss-120b",
+   "price": "0.15 / 0.60",
+   "price_date": "2026-09-28",
+   "access": "Groq free"
+  },
+  {
+   "model": "gpt-oss-20b",
+   "provider": "groq",
+   "index": "9",
+   "paid_route": "openrouter:openai/gpt-oss-20b",
+   "price": "0.018 / 0.09",
+   "price_date": "2026-10-21",
+   "access": "Groq free"
+  },
+  {
+   "model": "dots-3-note-preview",
+   "provider": "openrouter",
+   "index": "N/A",
+   "paid_route": "none documented",
+   "price": "N/A",
+   "price_date": "2026-10-21",
+   "access": "OpenRouter :free"
+  },
+  {
+   "model": "qwen3.8-27b",
+   "provider": "groq",
+   "index": "33.7",
+   "paid_route": "openrouter:qwen/qwen3.8-27b",
+   "price": "0.04 / 1.35",
+   "price_date": "2026-10-21",
+   "access": "Groq free"
+  },
+  {
+   "model": "north-mini-code",
+   "provider": "openrouter",
+   "index": "N/A",
+   "paid_route": "none documented",
+   "price": "N/A",
+   "price_date": "2026-10-21",
+   "access": "OpenRouter :free"
+  }
+ ],
+ "votes": {
+  "2-of-3": [
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "abstain",
+   "wrong",
+   "correct",
+   "abstain",
+   "abstain",
+   "abstain",
+   "correct",
+   "wrong"
+  ],
+  "3-of-5": [
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "correct",
+   "abstain",
+   "correct",
+   "abstain",
+   "wrong",
+   "correct",
+   "correct",
+   "correct",
+   "abstain",
+   "correct",
+   "abstain"
+  ]
+ },
+ "vote_summary": {
+  "2-of-3": {
+   "correct": 14,
+   "abstain": 4,
+   "wrong": 2
+  },
+  "3-of-5": {
+   "correct": 15,
+   "abstain": 4,
+   "wrong": 1
+  }
+ },
+ "changed": [
+  "C02",
+  "C15",
+  "C16",
+  "C19"
+ ],
+ "abstain": {
+  "2-of-3": [
+   "C09",
+   "C15",
+   "C16",
+   "C17"
+  ],
+  "3-of-5": [
+   "C02",
+   "C09",
+   "C17",
+   "C19"
+  ]
+ },
+ "wrong": {
+  "2-of-3": [
+   "C10",
+   "C19"
+  ],
+  "3-of-5": [
+   "C10"
+  ]
+ },
+ "c10": {
+  "ballots": {
+   "120b": "558980",
+   "cohere": "119410",
+   "qwen": "119410",
+   "20b": "558980",
+   "dots": "119410"
+  },
+  "reference": "558980"
+ },
+ "c19": {
+  "ballots": {
+   "120b": "1990",
+   "cohere": "83580",
+   "qwen": "83580",
+   "20b": "1990",
+   "dots": "sql_invalid"
+  },
+  "reference": "1990"
+ }
+}
