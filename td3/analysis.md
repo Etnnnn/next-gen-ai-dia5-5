@@ -103,7 +103,7 @@ We take a customer figure: E = 200 USD and an abstention at 2 USD.
 
 **Does the recommendation hold?**
 
-- **Against 20b alone: yes.** At the upper bound, the routing rule costs at most 32.23 USD per question. 20b alone costs 30.00 USD already at its observed rate. The tipping point of section 1(a), 0.00073 USD per error, is still far below 200 USD.
+- **Against 20b alone: yes.** At the observed rates, the routing rule costs 0.0003 USD per question and 20b alone 30.00 USD. At the upper bounds of both, the routing rule costs at most 32.23 USD per question and 20b alone up to 72.08 USD. The tipping point of section 1(a), 0.00073 USD per error, is still far below 200 USD.
 
 - **Without a check: no.** At the upper bound, the error part of the routing rule alone could reach 32.23 USD per question. That is 16 times the cost of an abstention. The routing rule alone is cheaper than sending every question to a person (2 USD) only if its real error rate stays below **2 / 200 = 1 % (0.2 of 20 questions)**. Twenty questions cannot show a rate below 1 %: the upper bound is 16.1 %.
 

@@ -35,3 +35,24 @@
 - Finding 2: sentence corrected in `analysis.md` (input and output ratios, multiplier 1.970 with the kit prices).
 - Finding 3: three links followed, written in the check table of `slide3-sources.md`.
 - Finding 1: left to pair B (`td3/decision.md`), to check before the commit of 15:30.
+
+## Second review (Sam Olivares, Pair B)
+
+I recalculated the break-even error cost in analysis.md, section 1(a),
+using configurations 1 and 6 from td3/configuration-table.csv.
+
+Routing adds USD 0.00010968 per question in API-equivalent call costs
+and avoids 3 errors out of 20, a rate difference of 0.15.
+Both configurations had zero abstentions. Equating the total costs gives
+USD 0.00010968 / 0.15 = USD 0.00073120 per error.
+
+Below this threshold, 20B alone has the lower observed total. Above it,
+routing has the lower observed total. The scenario cost of USD 200 per
+error is above the threshold.
+
+Finding: the tipping point in analysis.md agrees with the recalculation after
+rounding. Section 3 mixed the routing upper-bound estimate (USD 32.23
+per question) with the observed 20B estimate (USD 30.00 per question).
+In that comparison, routing is more expensive. When comparing the two
+upper-bound scenarios shown in the same table, routing is cheaper:
+USD 32.23 versus USD 72.08 per question. Status: corrected in analysis.md, section 3.
