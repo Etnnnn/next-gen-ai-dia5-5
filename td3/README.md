@@ -23,7 +23,7 @@ for the quorum lines. Its docstring lists every computation rule.
 | `td3/config_table.py` | computes the table | 1 |
 | `td3/configuration-table.csv` | the configuration table, 7 lines (6 required + optional 3-of-5) | 1 |
 | `td3/decision.md` | use case, cost of an error and of an abstention, recommendation | 2 |
-| three slides | slides 1 and 2: `td3/slides/slides-1-2.pptx` (built by `td3/slides/slides_data.py` then `td3/slides/build_slides_1_2.js`; sources of each figure in the speaker notes); slide 3: _path to fill_ | 2 |
+| three slides | slides 1 and 2: `td3/slides/slides-1-2.pptx` (built by `td3/slides/slides_data.py` then `td3/slides/build_slides_1_2.js`; sources of each figure in the speaker notes); slide 3: `td3/slides.html`, third section (Sam Olivares; the file also holds a version of slides 1 and 2) | 2 |
 | `td3/analysis.md` | tipping point, interval, limits | 3 |
 | `td3/review-A.md`, `td3/review-B.md`, `td3/review-C.md` | cross-reviews | 4 |
 | `td3/modified-case-table.csv`, `td3/modified-case.md` | modified case of the day | 5 |
