@@ -31,6 +31,6 @@ Follow three links and write the result here.
 
 | Row checked | Checked by | Value found | Same as slide 3? |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 5 (cost per question of the routing rule) | Etienne Padelo (pair A) | 0.0003061 USD in `td3/configuration-table.csv` line 7; recomputed from the 20 trace lines: 0.00612115 / 20 | yes |
+| 9 (tipping point 20b alone vs routing) | Etienne Padelo (pair A) | `python td3/analysis.py` section 3 (a): E* = 0.000731 USD; recomputed (0.0003061 - 0.0001964) x 20 / 3 | yes |
+| 11 (95 % interval, 0 of 20) | Etienne Padelo (pair A) | `python td3/analysis.py` section 4: 0.0 % to 16.1 %; recomputed with the Wilson formula, z = 1.96, n = 20 | yes |

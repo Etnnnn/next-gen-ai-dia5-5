@@ -64,7 +64,7 @@ These two configurations have the **same number of wrong answers (0 of 20)** and
 
 **Reading.** While the 20b price stays below 1.93 times its price of the day, the routing rule is cheaper than 120b alone. Today it saves 0.0000712 USD per question, 18.9 % of the cost of 120b alone. Above that price, 120b alone is cheaper.
 
-The price update of 2026-12-02 raised both models in the same proportion, about 2.2 times on input (120b from 0.15 to 0.33, 20b from 0.075 to 0.17). That did not move the routing across this point.
+The price update of 2026-12-02 raised the input prices of both models about 2.2 times (120b from 0.15 to 0.33, 20b from 0.075 to 0.17) and their output prices about 1.2 times (120b from 0.60 to 0.71, 20b from 0.30 to 0.36). It did not move the routing across this point: with the kit prices of 05/10/2026 the multiplier was 1.970, against 1.931 today.
 
 ## 2. Uncertainty on 20 questions (95 % Wilson interval, z = 1.96)
 
