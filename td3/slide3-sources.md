@@ -24,6 +24,7 @@ The configuration table is `td3/configuration-table.csv`. Configuration 6 (routi
 | 12 | Total per question at the upper bound: 32.23 USD for the routing rule without a check (vs 72.08 USD for 20b alone) | `python td3/analysis.py`, section 5; `td3/analysis.md`, section 3 | 0.0003061 + 0.161 × 200; 20b: 0.0001964 + 0.360 × 200 |
 | 13 | Error rate under which the routing rule without a check costs less than an abstention: 1 % (2 / 200) | `python td3/analysis.py`, section 5, last line | rows 1 and 2 of this file |
 | 14 | Limits (not independent and not real traffic; references only on this bench; replayed day model; 1 run per cell) | `td3/analysis.md`, section 4 | `reference-td1.csv`; `td3/traces-day-model.csv` (`nature = replay`); `td3/day-prices.csv` line 7 |
+| 15 | API-equivalent cost per question of the routing rule with its customer quorum on F1/F3: 0.00089667 USD ex. tax | `td3/review-B.md`, item 7; `td3/decision.md`, table, last row | row 5 (0.0061212 USD) + `groq:openai/gpt-oss-120b` on the 10 F1/F3 cells (0.0029523 USD, `td3/day-prices.csv` line 2) + `groq:qwen/qwen3.8-27b` on the same cells (0.0088600 USD, line 4); sum 0.0179335 / 20 |
 
 ## Check before the commit (a member of another pair)
 

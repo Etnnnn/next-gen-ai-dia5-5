@@ -62,9 +62,10 @@ USD 200 per incorrect answer and USD 2 per abstention.</p>
 <li>Apply the same checks to fallback results. Withhold unverified figures.</li>
 </ul>
 <h2>Measured routing: 20 correct, 0 wrong, 0 abstentions</h2>
-<table><thead><tr><th>API equivalent / question</th><th>Actual spend / question</th></tr></thead>
-<tbody><tr><td>USD 0.00030606</td><td>USD 0.00</td></tr></tbody></table>
-<p class="note">Additional customer-quorum calls are outside the measured routing cost.</p>
+<table><thead><tr><th></th><th>API equivalent / question</th><th>Actual spend / question</th></tr></thead>
+<tbody><tr><td>Routing calls only</td><td>USD 0.00030606</td><td>USD 0.00</td></tr>
+<tr><td>With the customer quorum (recommended)</td><td>USD 0.00089667</td><td>USD 0.00</td></tr></tbody></table>
+<p class="note">The quorum adds 120B and Qwen calls on the 10 F1/F3 questions (td3/review-B.md, item 7): USD 0.0005 per question more than 120B alone, far below one error at USD 200.</p>
 </div><div>
 <h2>Sensitivity and limits</h2>
 <ul>

@@ -23,17 +23,27 @@ Total cost per question = API-equivalent call cost per question
 | Day 2-of-3 quorum | 0 of 20 | 0 of 20 | N/A | 0.00 | 0.00 | N/A |
 | GPT-OSS-20B alone | 3 of 20 | 0 of 20 | 0.00019638 | 30.00 | 0.00 | 30.00019638 |
 | TD2 routing rule | 0 of 20 | 0 of 20 | 0.00030606 | 0.00 | 0.00 | 0.00030606 |
+| TD2 routing rule + customer quorum on F1/F3 (recommended) | 0 of 20 | 0 of 20 | 0.00089667 | 0.00 | 0.00 | 0.00089667 |
 
 Source: td3/configuration-table.csv, configurations 1, 2, 4, 5 and 6.
+Last row: td3/review-B.md, item 7 (the 20 routing calls, plus 120B and
+Qwen on the 10 F1/F3 questions: USD 0.01793348 for 40 calls, divided by 20).
 When the API-equivalent call cost is N/A, the total is N/A.
 
 ## Recommendation
 
-We recommend testing the TD2 routing rule for the customer dashboard.
-On this batch, it answered 20 of 20 correctly and had the lowest
-total among configurations with a known API-equivalent call cost:
-USD 0.00030606 per question, versus USD 0.00037722 for the 120B alone.
-The measured difference was USD 0.00007116 per question.
+We recommend the TD2 routing rule with its customer check for the
+customer dashboard. On this batch, it answered 20 of 20 correctly, with
+no abstention, for USD 0.00089667 per question in API-equivalent calls.
+
+The choice is justified by the protection against a wrong figure, not
+by the lowest call cost. Without its check, the routing rule costs
+USD 0.00030606 per question, the lowest known total, but nothing
+catches a wrong value before the customer sees it. With the quorum, it
+costs USD 0.00051945 per question more than the 120B alone
+(USD 0.00037722), which has no check. This difference is far below the
+cost of one error (USD 200): with 0 of 20 wrong, the 95% Wilson interval
+still goes up to 16.1% (td3/analysis.md, section 2).
 
 For customer-facing period and product questions (F1 and F3), require
 a 2-of-3 quorum using 20B, 120B and Qwen. For questions involving age,
@@ -41,10 +51,10 @@ validate the figure with an approved SQL query on the source data.
 Apply the relevant check to every fallback result. If the check fails
 or cannot run, withhold the figure for manual review.
 
-The table reports the measured routing calls. The additional model
-calls for the customer quorum must be priced before confirming the
-cost advantage in production. The recorded actual spend for the
-measured routing configuration was USD 0.00 for the batch.
+The additional calls of the customer quorum are priced in the last row
+of the table (td3/review-B.md, item 7). The vote gives 10 of 10 right on
+F1/F3, so the outcome stays 20 / 0 / 0. The recorded actual spend for
+the measured routing configuration was USD 0.00 for the batch.
 
 ## Verified TD2 quorum results
 
