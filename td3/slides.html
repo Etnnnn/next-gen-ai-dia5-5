@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Next Generation AI - TD3</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8edf2; color: #17243b; font: 16px Arial, sans-serif; }
+section { width: min(1120px, 100%); margin: 20px auto; padding: 26px 34px;
+           background: white; border-top: 6px solid #155e75; }
+h1 { margin: 0 0 14px; font-size: 32px; }
+h2 { margin: 0 0 8px; font-size: 19px; }
+p, li { line-height: 1.4; }
+.grid { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border-bottom: 1px solid #d5dee8; padding: 3px 6px; text-align: left; }
+th { background: #edf5f7; }
+.note { color: #45566d; font-size: 13px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+@page { size: A4 landscape; margin: 8mm; }
+@media print {
+  body { background: white; }
+  section { width: 100%; margin: 0; padding: 12px 16px; break-after: page; }
+  section:last-child { break-after: auto; }
+}
+</style>
+<body>
+<section>
+<h1>Models compared</h1>
+<div class="grid"><div><table class=""><thead><tr><th>Case</th><th>120B</th><th>20B</th><th>Cohere</th><th>Qwen</th><th>Dots</th><th>Ling (replay)</th></tr></thead><tbody><tr><td>C01</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C02</td><td>correct</td><td>incorrect</td><td>sql_invalid</td><td>correct</td><td>incorrect</td><td>correct</td></tr><tr><td>C03</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C04</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C05</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C06</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C07</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C08</td><td>correct</td><td>correct</td><td>incorrect</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C09</td><td>correct</td><td>incorrect</td><td>sql_invalid</td><td>incorrect</td><td>incorrect</td><td>correct</td></tr><tr><td>C10</td><td>correct</td><td>correct</td><td>incorrect</td><td>incorrect</td><td>incorrect</td><td>correct</td></tr><tr><td>C11</td><td>correct</td><td>incorrect</td><td>incorrect</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C12</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C13</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C14</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr><tr><td>C15</td><td>correct</td><td>correct</td><td>incorrect</td><td>incorrect</td><td>correct</td><td>correct</td></tr><tr><td>C16</td><td>correct</td><td>correct</td><td>incorrect</td><td>incorrect</td><td>correct</td><td>correct</td></tr><tr><td>C17</td><td>correct</td><td>correct</td><td>incorrect</td><td>incorrect</td><td>incorrect</td><td>correct</td></tr><tr><td>C18</td><td>correct</td><td>correct</td><td>correct</td><td>not_executed</td><td>incorrect</td><td>incorrect</td></tr><tr><td>C19</td><td>correct</td><td>correct</td><td>incorrect</td><td>incorrect</td><td>sql_invalid</td><td>incorrect</td></tr><tr><td>C20</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td><td>correct</td></tr></tbody></table></div><div>
+<h2>Dated API prices</h2>
+<p class="note">USD per million tokens, ex. tax.</p>
+<table class=""><thead><tr><th>Model</th><th>Input</th><th>Output</th><th>As of</th></tr></thead><tbody><tr><td>120B</td><td>0.33</td><td>0.71</td><td>2026-12-02</td></tr><tr><td>20B</td><td>0.17</td><td>0.36</td><td>2026-12-02</td></tr><tr><td>Qwen</td><td>0.80</td><td>4.00</td><td>2026-12-02</td></tr><tr><td>Cohere</td><td>N/A</td><td>N/A</td><td>2026-10-14</td></tr><tr><td>Dots</td><td>N/A</td><td>N/A</td><td>2026-10-14</td></tr><tr><td>Ling (replay)</td><td>N/A</td><td>N/A</td><td>2026-12-02</td></tr></tbody></table>
+<h2 style="margin-top:16px">Observed failures</h2>
+<p>TD1 errors and invalid SQL were concentrated in questions involving age.
+C10 illustrates the difference between calendar-year subtraction and
+completed age on the order date.</p>
+<p>The day model's answers are replayed traces.</p>
+</div></div>
+</section>
+<section>
+<h1>Quorum and wrong consensus</h1>
+<div class="grid"><div><table class=""><thead><tr><th>Case</th><th>TD2 vote</th><th>Result</th><th>Day vote</th><th>Result</th></tr></thead><tbody><tr><td>C01</td><td>consensus 792800 (3 votes)</td><td>correct</td><td>792800</td><td>correct</td></tr><tr><td>C02</td><td>consensus 590320 (2 votes)</td><td>correct</td><td>590320</td><td>correct</td></tr><tr><td>C03</td><td>consensus 936350 (3 votes)</td><td>correct</td><td>936350</td><td>correct</td></tr><tr><td>C04</td><td>consensus 2826250 (3 votes)</td><td>correct</td><td>2826250</td><td>correct</td></tr><tr><td>C05</td><td>consensus 38480 (3 votes)</td><td>correct</td><td>38480</td><td>correct</td></tr><tr><td>C06</td><td>consensus 0 (3 votes)</td><td>correct</td><td>0</td><td>correct</td></tr><tr><td>C07</td><td>consensus 13970 (3 votes)</td><td>correct</td><td>13970</td><td>correct</td></tr><tr><td>C08</td><td>consensus 605580 (2 votes)</td><td>correct</td><td>605580</td><td>correct</td></tr><tr><td>C09</td><td>abstain (max 1)</td><td>abstain</td><td>487980</td><td>correct</td></tr><tr><td>C10</td><td>consensus 119410 (2 votes)</td><td>incorrect</td><td>558980</td><td>correct</td></tr><tr><td>C11</td><td>consensus 446690 (2 votes)</td><td>correct</td><td>446690</td><td>correct</td></tr><tr><td>C12</td><td>consensus 1666490 (3 votes)</td><td>correct</td><td>1666490</td><td>correct</td></tr><tr><td>C13</td><td>consensus 107740 (3 votes)</td><td>correct</td><td>107740</td><td>correct</td></tr><tr><td>C14</td><td>consensus 0 (3 votes)</td><td>correct</td><td>0</td><td>correct</td></tr><tr><td>C15</td><td>abstain (max 1)</td><td>abstain</td><td>168680</td><td>correct</td></tr><tr><td>C16</td><td>abstain (max 1)</td><td>abstain</td><td>376740</td><td>correct</td></tr><tr><td>C17</td><td>abstain (max 1)</td><td>abstain</td><td>258180</td><td>correct</td></tr><tr><td>C18</td><td>consensus 62480 (2 votes)</td><td>correct</td><td>62480</td><td>correct</td></tr><tr><td>C19</td><td>consensus 83580 (2 votes)</td><td>incorrect</td><td>1990</td><td>correct</td></tr><tr><td>C20</td><td>consensus 1106090 (3 votes)</td><td>correct</td><td>1106090</td><td>correct</td></tr></tbody></table></div><div>
+<h2>TD2 quorum: 14 correct, 2 wrong, 4 abstentions</h2>
+<h2>Day quorum: 20 correct, 0 wrong, 0 abstentions</h2>
+<p>The day panel is 120B, 20B and Ling. Both votes require two matching values.</p>
+<p><strong>C10:</strong> Two TD2 models agreed on <strong>119,410 cents</strong>.
+The reference was <strong>558,980 cents</strong>. The queries missed customers
+who were still 25 and had not yet turned 26 on the order date.</p>
+<p><strong>Check:</strong> Recompute completed age on the order date before
+summing revenue. C19 was the second wrong consensus.</p>
+</div></div>
+</section>
+<section>
+<h1>Recommended configuration</h1>
+<p><strong>Customer dashboard.</strong> Scenario assumptions:
+USD 200 per incorrect answer and USD 2 per abstention.</p>
+<div class="grid"><div>
+<h2>TD2 routing with a publication check</h2>
+<ul>
+<li>Period and product questions: 20B first, with a 2-of-3 customer quorum.</li>
+<li>Age questions: 120B first, with a deterministic SQL check.</li>
+<li>Apply the same checks to fallback results. Withhold unverified figures.</li>
+</ul>
+<h2>Measured routing: 20 correct, 0 wrong, 0 abstentions</h2>
+<table><thead><tr><th>API equivalent / question</th><th>Actual spend / question</th></tr></thead>
+<tbody><tr><td>USD 0.00030606</td><td>USD 0.00</td></tr></tbody></table>
+<p class="note">Additional customer-quorum calls are outside the measured routing cost.</p>
+</div><div>
+<h2>Sensitivity and limits</h2>
+<ul>
+<li>Break-even vs. 20B alone: USD 0.00073 per error.</li>
+<li>Routing error rate: 0 of 20, with a 95% Wilson interval of 0% to 16.1%.</li>
+<li>At the upper bound, unchecked routing costs about USD 32.23 per question.</li>
+<li>The 20 questions are related and were not sampled from real traffic.
+Reference values are available on the test bench, and the day traces are replayed.</li>
+</ul>
+</div></div>
+<p class="note">Evidence: td3/slide3-sources.md.</p>
+</section>
+</body></html>
